@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="640">
 <meta property="og:image:alt" content="Progravity: Gemini as a coding agent on Windows. Free, open source, works with Jio and student plans.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#14151d" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0b0c0f" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f2f3f6" media="(prefers-color-scheme: light)">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <script type="application/ld+json">
@@ -30,7 +30,7 @@
   "url": "https://maliktafheem.github.io/progravity/",
   "downloadUrl": "https://github.com/maliktafheem/progravity/releases/latest",
   "image": "https://maliktafheem.github.io/progravity/img/social-preview.png",
-  "screenshot": "https://maliktafheem.github.io/progravity/img/hero-dark.png",
+  "screenshot": "https://maliktafheem.github.io/progravity/img/app-dark.webp",
   "license": "https://opensource.org/licenses/MIT",
   "isAccessibleForFree": true,
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -42,12 +42,12 @@
 {
   "@context": "https://schema.org",
   "@type": "VideoObject",
-  "name": "Progravity in 20 seconds",
-  "description": "Progravity turns the Gemini website into a coding agent on Windows: you ask in plain words, Gemini edits files and runs tests, you approve each step, and web answers show their sources.",
+  "name": "Progravity in 25 seconds",
+  "description": "Progravity turns the Gemini website into a coding agent on Windows: you ask in plain words, Gemini edits files and runs the tests, it asks before running a command, and the video tours the five modes, Undo, web answers with sources and the commands for images, video, music and research.",
   "thumbnailUrl": "https://maliktafheem.github.io/progravity/media/progravity-poster.jpg",
   "contentUrl": "https://maliktafheem.github.io/progravity/media/progravity.mp4",
   "uploadDate": "2026-12-20",
-  "duration": "PT20S"
+  "duration": "PT25S"
 }
 </script>
 <script type="application/ld+json">
@@ -63,10 +63,11 @@
 }
 </script>
 <style>
+/* The app's own palette: obsidian in dark, alabaster in light, amber only for the mark and the download. */
 :root{
-  --bg:#f2f3f6; --panel:#ffffff; --sunk:#e9ebf0; --ink:#1a1b26; --dim:#565b6c; --line:rgba(26,27,38,.12);
-  --amber:#c8561a; --amber-2:#e3741f; --ok:#1d7f4e; --code:#2c2f3d;
-  --lift:0 1px 0 rgba(255,255,255,.9) inset,0 30px 60px -30px rgba(26,27,38,.35),0 2px 6px rgba(26,27,38,.06);
+  --ground:#f2f3f6; --surface:#ffffff; --raised:#e9ebf0; --ink:#1a1b26; --dim:#555a6b; --line:rgba(26,27,38,.11);
+  --link:#a8480c; --ring:0 0 0 1px rgba(26,27,38,.10); --drop:0 40px 80px -36px rgba(26,27,38,.38);
+  --glow:rgba(255,138,61,.16);
   --sans:"Segoe UI Variable Text","Segoe UI Variable","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
   --display:"Segoe UI Variable Display","Segoe UI Variable","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
   --mono:"Cascadia Code","Cascadia Mono",Consolas,ui-monospace,monospace;
@@ -74,122 +75,84 @@
 }
 @media (prefers-color-scheme:dark){
   :root{
-    --bg:#14151d; --panel:#1d1f2a; --sunk:#181a23; --ink:#eceef4; --dim:#a2a6b5; --line:rgba(236,238,244,.10);
-    --amber:#ff9a3d; --amber-2:#ffb547; --ok:#5cc48d; --code:#d9dbe4;
-    --lift:0 1px 0 rgba(255,255,255,.06) inset,0 40px 80px -40px rgba(0,0,0,.9);
+    --ground:#0b0c0f; --surface:#121317; --raised:#181a20; --ink:#f0f1f5; --dim:#a3a7b5; --line:rgba(240,241,245,.09);
+    --link:#ffb547; --ring:0 0 0 1px rgba(255,255,255,.09); --drop:0 40px 90px -30px rgba(0,0,0,.9);
+    --glow:rgba(255,138,61,.13);
     color-scheme:dark;
   }
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--ground);color:var(--ink);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
 img{max-width:100%;height:auto;display:block}
-a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
-a:hover{color:var(--amber)}
-:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:4px}
-code,kbd{font-family:var(--mono);font-size:.88em}
-.wrap{max-width:1160px;margin:0 auto;padding:0 clamp(20px,4vw,44px)}
+a{color:var(--link);text-underline-offset:3px;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid #ff8a3d;outline-offset:3px;border-radius:4px}
+code{font-family:var(--mono);font-size:.88em}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(20px,4vw,44px)}
 
-/* top */
 .top{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
-.brand{display:flex;align-items:center;gap:11px;font:650 19px/1 var(--display);text-decoration:none;letter-spacing:-.01em}
-.brand img{width:32px;height:32px}
+.brand{display:flex;align-items:center;gap:10px;font:650 19px/1 var(--display);letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.brand img{width:28px;height:28px}
 .top nav{display:flex;align-items:center;gap:22px;font-size:15px}
-.top nav a:not(.dl){text-decoration:none;color:var(--dim)}
+.top nav a:not(.dl){color:var(--dim);text-decoration:none}
 .top nav a:not(.dl):hover{color:var(--ink)}
 
 .dl{display:inline-flex;align-items:center;gap:10px;font:600 16px/1 var(--sans);text-decoration:none;color:#1d1006;background:linear-gradient(180deg,#ffb547,#ff7a3d);padding:14px 22px;border-radius:10px;box-shadow:0 1px 0 rgba(255,255,255,.45) inset,0 -1px 0 rgba(0,0,0,.12) inset;transition:transform .16s cubic-bezier(.23,1,.32,1),filter .2s}
-.dl:hover{color:#1d1006;filter:brightness(1.05)}
+.dl:hover{filter:brightness(1.05)}
 .dl:active{transform:scale(.97)}
 .dl svg{width:17px;height:17px}
 .dl.small{font-size:14.5px;padding:10px 15px;border-radius:9px}
 
-/* hero */
-.hero{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(32px,5vw,72px);align-items:center;padding:clamp(36px,7vw,84px) 0 clamp(56px,8vw,104px)}
-h1{font:700 clamp(40px,5.6vw,68px)/1.02 var(--display);letter-spacing:-.035em;margin:0;max-width:12ch}
-.lede{font-size:clamp(18px,1.1vw + 12px,21px);line-height:1.55;color:var(--dim);margin:24px 0 0;max-width:34ch}
+/* Hero: the line from the film, then the app itself, large. */
+.hero{padding:clamp(40px,7vw,88px) 0 0}
+h1{font:650 clamp(34px,7.2vw,96px)/.98 var(--display);letter-spacing:-.04em;margin:0;max-width:18ch;text-wrap:balance}
+.nw{white-space:nowrap}
+.under{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px 48px;margin-top:clamp(24px,3vw,36px)}
+.lede{font-size:clamp(18px,1.1vw + 12px,21px);line-height:1.55;color:var(--dim);margin:0;max-width:44ch}
 .lede b{color:var(--ink);font-weight:600}
-.act{display:flex;align-items:center;flex-wrap:wrap;gap:14px 20px;margin-top:34px}
-.act small{font-size:14.5px;color:var(--dim);max-width:34ch;line-height:1.45}
+.act{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.act small{font-size:14px;color:var(--dim)}
+.stage{position:relative;margin-top:clamp(40px,6vw,72px)}
+.stage::before{content:"";position:absolute;inset:8% -6% -14%;background:radial-gradient(closest-side,var(--glow),transparent);pointer-events:none}
+.window{position:relative;border-radius:12px;overflow:hidden;box-shadow:var(--ring),var(--drop)}
 
-/* the turn */
-.turn{background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--lift);padding:22px 22px 18px;font-size:15px;position:relative}
-.turn .you{margin:0 0 18px auto;max-width:88%;width:fit-content;background:var(--sunk);border:1px solid var(--line);border-radius:16px 16px 5px 16px;padding:10px 14px;line-height:1.45}
-.steps{list-style:none;margin:0;padding:0 0 0 2px}
-.steps li{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:5px 0;color:var(--dim)}
-.steps li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--line);box-shadow:0 0 0 1px var(--line);justify-self:center;transform:translateY(-1px)}
-.steps b{font-weight:600;color:var(--ink)}
-.steps code{color:var(--code)}
-.steps .n{font-family:var(--mono);font-size:13px}
-.plus{color:var(--ok)} .minus{color:#d0533f}
-.pass{color:var(--ok);font-weight:600}
-.ask{margin:8px 0 8px 28px;border:1px solid color-mix(in srgb,var(--amber) 45%,transparent);background:color-mix(in srgb,var(--amber) 8%,var(--panel));border-radius:12px;padding:12px 14px}
-.ask p{margin:0 0 4px;font-weight:600}
-.ask pre{margin:0 0 10px;font:13.5px/1.5 var(--mono);color:var(--code);white-space:pre-wrap}
-.ask .btns{display:flex;justify-content:flex-end;gap:8px}
-.ask span{font-size:13.5px;padding:6px 13px;border-radius:8px;border:1px solid var(--line);color:var(--dim)}
-.ask span.allow{background:var(--ink);color:var(--panel);border-color:var(--ink);font-weight:600}
-.answer{margin:14px 0 0 28px;line-height:1.55}
-.answer code{color:var(--code)}
-.meta{display:flex;justify-content:space-between;margin:16px 0 0 28px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--dim)}
+/* The storyboard: the film's shots, same captions, real UI at twice its size. */
+.shots{padding:clamp(72px,10vw,128px) 0 0}
+.shot{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:start;padding:clamp(40px,5vw,64px) 0;border-top:1px solid var(--line)}
+.shot h2{font:650 clamp(28px,3.2vw,44px)/1.06 var(--display);letter-spacing:-.028em;margin:0 0 14px;text-wrap:balance}
+.shot p{margin:0;color:var(--dim);max-width:38ch}
+.crop{margin:0;border-radius:12px;overflow:hidden;box-shadow:var(--ring),var(--drop);background:var(--surface)}
 
-/* the one moment: the turn plays once */
-@media (prefers-reduced-motion:no-preference){
-  .js .turn .seq{opacity:0;animation:in .38s cubic-bezier(.23,1,.32,1) forwards}
-  .js .turn .ask .allow{animation:press 1.2s ease forwards;animation-delay:inherit}
-  .js .turn .s1{animation-delay:.5s}.js .turn .s2{animation-delay:1.1s}.js .turn .s3{animation-delay:1.7s}
-  .js .turn .s4{animation-delay:2.4s}.js .turn .s5{animation-delay:4.1s}.js .turn .s6{animation-delay:4.9s}
-  .js .turn .s7{animation-delay:5.7s}.js .turn .s8{animation-delay:6.2s}
-  .js .turn .ask .allow{animation-delay:3.4s}
-}
-@keyframes in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
-@keyframes press{0%,40%{transform:none}50%{transform:scale(.94)}60%,100%{transform:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 35%,transparent)}}
+section{padding:clamp(64px,9vw,112px) 0;border-top:1px solid var(--line)}
+section h2{font:650 clamp(28px,3.2vw,44px)/1.08 var(--display);letter-spacing:-.028em;margin:0 0 14px;max-width:24ch;text-wrap:balance}
+.intro{color:var(--dim);max-width:62ch;margin:0}
 
-/* sections: quiet */
-section{padding:clamp(56px,8vw,96px) 0;border-top:1px solid var(--line)}
-h2{font:700 clamp(28px,3vw,40px)/1.12 var(--display);letter-spacing:-.025em;margin:0 0 14px;max-width:24ch}
-.intro{color:var(--dim);max-width:60ch;margin:0}
-
-/* jio */
-.plans{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;margin-top:34px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.plans{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:34px;border-radius:12px;overflow:hidden;box-shadow:var(--ring)}
 .plans div{padding:22px 24px}
-.plans div+div{border-left:1px solid var(--line);background:var(--panel)}
+.plans div+div{background:var(--surface);box-shadow:-1px 0 0 var(--line)}
 .plans h3{margin:0 0 10px;font:600 16px/1.3 var(--sans);color:var(--dim)}
 .plans div+div h3{color:var(--ink)}
 .plans ul{margin:0;padding:0;list-style:none}
-.plans li{padding:6px 0;border-top:1px solid var(--line)}
+.plans li{padding:7px 0;border-top:1px solid var(--line)}
 .plans li:first-child{border-top:0}
 .plans .no{color:var(--dim)}
 .plans .yes{font-weight:600}
 
-/* modes: the app's own menu */
-.modes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start;margin-top:34px}
-.menu{list-style:none;margin:0;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--lift)}
-.menu li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;padding:12px 14px;border-radius:9px}
-.menu li b{font-weight:600}
-.menu li span{color:var(--dim);font-size:15.5px;line-height:1.45}
-.menu li.on{background:var(--sunk)}
-.menu li.on b::after{content:" (default)";font-weight:400;color:var(--dim);font-size:13.5px}
-.figure{margin:0}
-.figure img{border-radius:12px;border:1px solid var(--line);box-shadow:var(--lift)}
-.figure figcaption{font-size:14px;color:var(--dim);margin-top:10px}
+.film{margin:34px 0 0}
+.film video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;box-shadow:var(--ring),var(--drop);background:#0b0c0f}
+.film figcaption{font-size:14px;color:var(--dim);margin-top:12px}
 
-/* everything else */
 .more{columns:2;column-gap:clamp(28px,5vw,64px);margin:30px 0 0;padding:0;list-style:none}
-.more li{break-inside:avoid;padding:12px 0;border-top:1px solid var(--line)}
+.more li{break-inside:avoid;padding:13px 0;border-top:1px solid var(--line)}
 .more b{font-weight:600}
 .more span{color:var(--dim)}
 
-.shot{margin:36px 0 0;border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--lift)}
-
-/* start */
-.start{list-style:none;counter-reset:s;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
-.start li{counter-increment:s;padding:16px 18px 0 0}
-.start li::before{content:counter(s);display:block;font:600 14px/1 var(--mono);color:var(--amber);margin-bottom:10px}
+.start{list-style:none;counter-reset:s;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
+.start li{counter-increment:s;padding:18px 20px 0 0}
+.start li::before{content:counter(s);display:block;font:650 28px/1 var(--display);color:var(--dim);margin-bottom:10px}
 .start b{display:block;font-weight:600}
 .start span{color:var(--dim);font-size:15.5px}
 
-/* privacy + faq */
 .two{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px)}
 .plain{margin:0;padding:0;list-style:none}
 .plain li{padding:10px 0;border-top:1px solid var(--line);color:var(--dim)}
@@ -204,36 +167,34 @@ details p{margin:0 0 16px;color:var(--dim);max-width:66ch}
 
 .end{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px}
 .end h2{margin:0;max-width:none}
-.film{flex:1 1 100%;margin:0 0 clamp(20px,3vw,36px)}
-.film video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;border:1px solid var(--line);box-shadow:var(--lift);background:#14151d}
-.film figcaption{font-size:14px;color:var(--dim);margin-top:10px}
 footer{padding:28px 0 44px;border-top:1px solid var(--line);font-size:14px;color:var(--dim)}
 footer p{margin:0 0 8px;max-width:90ch}
 
 @media (max-width:920px){
-  .hero,.modes,.two{grid-template-columns:1fr}
+  .shot,.two{grid-template-columns:1fr}
   .start{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:640px){
   .top nav .hide{display:none}
   .plans{grid-template-columns:1fr}
-  .plans div+div{border-left:0;border-top:1px solid var(--line)}
+  .plans div+div{box-shadow:0 -1px 0 var(--line)}
   .more{columns:1}
-  .menu li{grid-template-columns:1fr;gap:2px}
   .start{grid-template-columns:1fr}
-  .turn{padding:16px 14px 14px}
-  .ask,.answer,.meta{margin-left:0}
+  /* Phones: the UI keeps a readable size and scrolls sideways instead of shrinking to 6 px text. */
+  .crop{overflow-x:auto;overscroll-behavior-x:contain}
+  .crop img{width:560px;max-width:none}
 }
+@media (prefers-reduced-motion:reduce){.dl{transition:none}}
 </style>
-<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <div class="wrap">
 
 <header class="top">
-  <a class="brand" href="./"><img src="img/icon.svg" alt="" width="32" height="32">Progravity</a>
+  <a class="brand" href="./"><img src="img/icon.svg" alt="" width="28" height="28">Progravity</a>
   <nav aria-label="Main">
-    <a class="hide" href="#modes">How it works</a>
+    <a class="hide" href="#how">How it works</a>
+    <a class="hide" href="#video">Video</a>
     <a class="hide" href="#faq">Questions</a>
     <a href="https://github.com/maliktafheem/progravity">GitHub</a>
     <a class="dl small" href="https://github.com/maliktafheem/progravity/releases/latest">Download</a>
@@ -242,35 +203,86 @@ footer p{margin:0 0 8px;max-width:90ch}
 
 <main>
 <div class="hero">
-  <div>
-    <h1>Gemini works on your code, on your PC.</h1>
-    <p class="lede">Ask in plain words. Gemini reads your project, edits files, runs your tests and searches the web, and you watch and approve each step. <b>It runs on the Google account you already have.</b> No API key.</p>
+  <h1>Stop <span class="nw">copy-pasting</span> code from Gemini.</h1>
+  <div class="under">
+    <p class="lede">Progravity turns the Gemini website into a coding agent on Windows. Ask in plain words: Gemini reads your project, edits files, runs your tests and searches the web. <b>It runs on the Google account you already have.</b> No API key.</p>
     <div class="act">
       <a class="dl" href="https://github.com/maliktafheem/progravity/releases/latest"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.1 10.4 4v7.1H3zm0 13.8 7.4 1.1v-7H3zm8.3 1.2L21 21.5V12.9h-9.7zm0-16.2v7.2H21V2.5z"/></svg>Download for Windows</a>
-      <small>Free and open source. For Windows 10 and 11, about 190 MB of memory when idle.</small>
+      <small>Free and open source. Windows 10 and 11.</small>
     </div>
   </div>
-
-  <div class="turn" role="img" aria-label="A Progravity turn: you ask Gemini to add a --json flag with a test. Gemini reads export.ts, finds the CSV writer, asks before running npm test, you allow it, it edits export.ts, adds a test, and all 7 tests pass.">
-    <p class="you seq">Add a --json flag to the export command so I can pipe invoices into other tools. Cover it with a test.</p>
-    <ul class="steps">
-      <li class="seq s1"><span>Read <code>src/commands/export.ts</code></span><span class="n">84 lines</span></li>
-      <li class="seq s2"><span>Searched for <code>writeCsv</code></span><span class="n">3 matches</span></li>
-      <li class="seq s3"><span><b>Edited</b> <code>src/commands/export.ts</code></span><span class="n"><span class="plus">+9</span> <span class="minus">−2</span></span></li>
-    </ul>
-    <div class="ask seq s4">
-      <p>Allow Gemini to run a command?</p>
-      <pre>npm test</pre>
-      <div class="btns"><span>Deny</span><span class="allow">Allow</span></div>
-    </div>
-    <ul class="steps">
-      <li class="seq s5"><span><b>Created</b> <code>test/export-json.test.ts</code></span><span class="n"><span class="plus">+21</span></span></li>
-      <li class="seq s6"><span>Ran <code>npm test</code></span><span class="n pass">7 passed</span></li>
-    </ul>
-    <p class="answer seq s7"><code>export</code> now takes <code>--json</code>: it writes the loaded rows as indented JSON and skips the CSV writer. A new test covers it, and all 7 tests pass.</p>
-    <div class="meta seq s8"><span>Worked for 41s</span><span>Undo puts back both files</span></div>
+  <div class="stage">
+    <picture class="window">
+      <source media="(prefers-color-scheme: light)" srcset="img/app-light.webp">
+      <img src="img/app-dark.webp" width="1200" height="675" fetchpriority="high" alt="The Progravity window after a finished task: the projects and chats on the left; in the middle, Gemini's answer that the export command now takes --json, the command it ran, and Changed 2 files with Undo file edits; on the right, the plan with all four steps done and the files changed in this chat.">
+    </picture>
   </div>
 </div>
+
+<div class="shots" id="how">
+  <div class="shot">
+    <div>
+      <h2>It asks before running commands.</h2>
+      <p>When Gemini wants to run a command, you see the exact command and choose Allow or Deny. If you don't answer, it is not run.</p>
+    </div>
+    <picture class="crop">
+      <source media="(prefers-color-scheme: light)" srcset="img/approval-light.webp">
+      <img src="img/approval-dark.webp" width="748" height="244" loading="lazy" alt="Progravity asks: Allow Gemini to run a command? The command is npm test, with Deny and Allow buttons.">
+    </picture>
+  </div>
+  <div class="shot">
+    <div>
+      <h2>Five modes. You choose.</h2>
+      <p>From Plan, which changes nothing, to Full access, which never asks. Ask first is the default, and you can switch between messages.</p>
+    </div>
+    <picture class="crop">
+      <source media="(prefers-color-scheme: light)" srcset="img/modes-light.webp">
+      <img src="img/modes-dark.webp" width="748" height="346" loading="lazy" alt="The mode menu over the message box: Plan, reads and plans, changes nothing; Ask first, asks before every change or command; Accept edits, edits files, asks before commands; Auto, asks only before risky commands; Full access, never asks.">
+    </picture>
+  </div>
+  <div class="shot">
+    <div>
+      <h2>One click undoes it all.</h2>
+      <p>Every reply lists the files it changed. Undo puts them back as they were before it. A file you changed since is kept as it is.</p>
+    </div>
+    <picture class="crop">
+      <source media="(prefers-color-scheme: light)" srcset="img/undo-light.webp">
+      <img src="img/undo-dark.webp" width="735" height="330" loading="lazy" alt="Changed 2 files, and below it: Undo the file edits from this reply? These files go back to how they were before it, with an Undo edits button.">
+    </picture>
+  </div>
+  <div class="shot">
+    <div>
+      <h2>Web answers, with sources.</h2>
+      <p>When a question needs current facts, Gemini searches Google. Numbered marks in the answer point to the pages it used.</p>
+    </div>
+    <picture class="crop">
+      <source media="(prefers-color-scheme: light)" srcset="img/sources-light.webp">
+      <img src="img/sources-dark.webp" width="748" height="525" loading="lazy" alt="An answer about tax rounding: Searched the web 2 times, the answer with numbered citation marks, a formula, a table and Python code, and Sources: Wikipedia and the European Commission.">
+    </picture>
+  </div>
+  <div class="shot">
+    <div>
+      <h2>Images, video, music, research.</h2>
+      <p>Type <code>/</code> for the commands. <code>/imagine</code>, <code>/video</code> and <code>/music</code> save files into your project, and <code>/deepresearch</code> writes a long report. Each shows your quota before it starts.</p>
+    </div>
+    <picture class="crop">
+      <source media="(prefers-color-scheme: light)" srcset="img/slash-light.webp">
+      <img src="img/slash-dark.webp" width="750" height="434" loading="lazy" alt="The command list above the message box: /goal, /imagine, /video, /music, /deepresearch, /explain, /release, /review and /test, each with what it does.">
+    </picture>
+  </div>
+</div>
+
+<section aria-labelledby="video-h" id="video">
+  <h2 id="video-h">Watch it work.</h2>
+  <p class="intro">One real task from request to passing tests, then the rest, in 25 seconds. Every screen is the app itself.</p>
+  <figure class="film">
+    <video controls preload="none" playsinline width="1920" height="1080" poster="media/progravity-poster.jpg" aria-describedby="film-cap">
+      <source src="media/progravity.mp4" type="video/mp4">
+      <a href="media/progravity.mp4">Watch the 25-second video</a>
+    </video>
+    <figcaption id="film-cap">Progravity in 25 seconds, with music made by Progravity itself.</figcaption>
+  </figure>
+</section>
 
 <section aria-labelledby="jio">
   <h2 id="jio">Got Google AI from Jio or a student offer? You get all of it here.</h2>
@@ -287,45 +299,18 @@ footer p{margin:0 0 8px;max-width:90ch}
   </div>
 </section>
 
-<section id="modes" aria-labelledby="modes-h">
-  <h2 id="modes-h">You choose how much Gemini may do without asking.</h2>
-  <p class="intro">Pick a mode in the message box. You can change it between messages, and one click undoes every file change of a reply.</p>
-  <div class="modes">
-    <ul class="menu" aria-label="The five modes">
-      <li><b>Plan</b><span>Reads files and makes a plan. It cannot change anything.</span></li>
-      <li class="on"><b>Ask first</b><span>Reads files. Asks before each change and each command.</span></li>
-      <li><b>Accept edits</b><span>Reads and changes files. Asks before commands.</span></li>
-      <li><b>Auto</b><span>Most things. Asks before risky commands and sensitive files.</span></li>
-      <li><b>Full access</b><span>Everything, screenshots included. It never asks.</span></li>
-    </ul>
-    <figure class="figure">
-      <picture>
-        <source media="(prefers-color-scheme: light)" srcset="img/approval-light.png">
-        <img src="img/approval-dark.png" width="750" height="420" loading="lazy" alt="Progravity asks: Allow Gemini to run a command? The command is npm run build and npm test.">
-      </picture>
-      <figcaption>In every mode, Gemini cannot open .env files, SSH keys, cloud logins or your Git folder.</figcaption>
-    </figure>
-  </div>
-</section>
-
 <section aria-labelledby="more-h">
   <h2 id="more-h">Built for long, real work.</h2>
   <ul class="more">
-    <li><b>Web research with sources.</b> <span>Gemini searches Google when a question needs current facts, and the pages it used show under its answer. <code>/deepresearch</code> writes a long report into your project.</span></li>
     <li><b>Helpers in parallel.</b> <span>Gemini splits a big task and up to three helpers work at the same time.</span></li>
     <li><b>Goal mode.</b> <span>Set a goal and Gemini keeps working until it is met.</span></li>
-    <li><b>Rewind and undo.</b> <span>Go back to an earlier message and take back the chat, the files or both.</span></li>
-    <li><b>Images, video and music.</b> <span>Only when you ask, saved as files your project can use: <code>/imagine</code>, <code>/video</code>, <code>/music</code>.</span></li>
+    <li><b>Rewind.</b> <span>Go back to an earlier message and take back the chat, the files or both.</span></li>
     <li><b>Your project's rules.</b> <span>It reads AGENTS.md, skills, slash commands and memory files, and works with your MCP servers and hooks.</span></li>
     <li><b>Git, a terminal and schedules.</b> <span>Stage the parts you want, give a chat its own copy of the project, run tasks at set times.</span></li>
     <li><b>Several Google accounts.</b> <span>Switch with one click, or let Progravity move on when one reaches its limit.</span></li>
+    <li><b>Files in, files out.</b> <span>Attach pictures, PDFs, Word and Excel files, code, audio and video to a message.</span></li>
+    <li><b>Light on your PC.</b> <span>About 190 MB of memory when idle, and no administrator rights to install.</span></li>
   </ul>
-  <div class="shot">
-    <picture>
-      <source media="(prefers-color-scheme: light)" srcset="img/working-light.png">
-      <img src="img/working-dark.png" width="1440" height="900" loading="lazy" alt="Gemini working in Progravity: the files it read and changed appear one by one, and the plan updates in the panel on the right.">
-    </picture>
-  </div>
 </section>
 
 <section aria-labelledby="start-h">
@@ -346,6 +331,7 @@ footer p{margin:0 0 8px;max-width:90ch}
         <li><b>Gemini sees only what it reads</b> during a chat, as if you had pasted it in yourself.</li>
         <li><b>Your Google sign-in stays</b> in Progravity's Gemini window, never in logs.</li>
         <li><b>No account, no analytics, no tracking.</b> It only asks GitHub for updates, and you can turn that off.</li>
+        <li><b>In every mode, Gemini cannot open</b> .env files, SSH keys, cloud logins or your Git folder.</li>
       </ul>
     </div>
     <div id="faq">
@@ -361,13 +347,6 @@ footer p{margin:0 0 8px;max-width:90ch}
 </section>
 
 <section class="end" aria-label="Download">
-  <figure class="film" id="video">
-    <video controls preload="none" playsinline width="1920" height="1080" poster="media/progravity-poster.jpg" aria-describedby="film-cap">
-      <source src="media/progravity.mp4" type="video/mp4">
-      <a href="media/progravity.mp4">Watch the 20-second video</a>
-    </video>
-    <figcaption id="film-cap">Progravity in 20 seconds, with music: you ask, Gemini works, you approve each step, and web answers show their sources.</figcaption>
-  </figure>
   <h2>Put Gemini to work on your code.</h2>
   <a class="dl" href="https://github.com/maliktafheem/progravity/releases/latest"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.1 10.4 4v7.1H3zm0 13.8 7.4 1.1v-7H3zm8.3 1.2L21 21.5V12.9h-9.7zm0-16.2v7.2H21V2.5z"/></svg>Download for Windows</a>
 </section>

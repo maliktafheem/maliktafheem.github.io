@@ -114,7 +114,7 @@ h1{font:650 clamp(34px,7.2vw,96px)/.98 var(--display);letter-spacing:-.04em;marg
 .act small{font-size:14px;color:var(--dim)}
 .stage{position:relative;margin-top:clamp(40px,6vw,72px)}
 .stage::before{content:"";position:absolute;inset:8% -6% -14%;background:radial-gradient(closest-side,var(--glow),transparent);pointer-events:none}
-.window{position:relative;border-radius:12px;overflow:hidden;box-shadow:var(--ring),var(--drop)}
+.window{position:relative;display:block;border-radius:12px;overflow:hidden;box-shadow:var(--ring),var(--drop)}
 
 /* The storyboard: the film's shots, same captions, real UI at twice its size. */
 .shots{padding:clamp(72px,10vw,128px) 0 0}
@@ -138,9 +138,10 @@ section h2{font:650 clamp(28px,3.2vw,44px)/1.08 var(--display);letter-spacing:-.
 .plans .no{color:var(--dim)}
 .plans .yes{font-weight:600}
 
-.film{margin:34px 0 0}
-.film video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;box-shadow:var(--ring),var(--drop);background:#0b0c0f}
-.film figcaption{font-size:14px;color:var(--dim);margin-top:12px}
+.film{position:relative;margin:0}
+.film video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0b0c0f}
+.film figcaption{font-size:14px;color:var(--dim);margin-top:14px}
+section .stage{margin-top:34px}
 
 .more{columns:2;column-gap:clamp(28px,5vw,64px);margin:30px 0 0;padding:0;list-style:none}
 .more li{break-inside:avoid;padding:13px 0;border-top:1px solid var(--line)}
@@ -194,8 +195,7 @@ footer p{margin:0 0 8px;max-width:90ch}
   <a class="brand" href="./"><img src="img/icon.svg" alt="" width="28" height="28">Progravity</a>
   <nav aria-label="Main">
     <a class="hide" href="#how">How it works</a>
-    <a class="hide" href="#video">Video</a>
-    <a class="hide" href="#faq">Questions</a>
+        <a class="hide" href="#faq">Questions</a>
     <a href="https://github.com/maliktafheem/progravity">GitHub</a>
     <a class="dl small" href="https://github.com/maliktafheem/progravity/releases/latest">Download</a>
   </nav>
@@ -212,10 +212,13 @@ footer p{margin:0 0 8px;max-width:90ch}
     </div>
   </div>
   <div class="stage">
-    <picture class="window">
-      <source media="(prefers-color-scheme: light)" srcset="img/app-light.webp">
-      <img src="img/app-dark.webp" width="1200" height="675" fetchpriority="high" alt="The Progravity window after a finished task: the projects and chats on the left; in the middle, Gemini's answer that the export command now takes --json, the command it ran, and Changed 2 files with Undo file edits; on the right, the plan with all four steps done and the files changed in this chat.">
-    </picture>
+    <figure class="film" id="video">
+      <video class="window" controls preload="none" playsinline width="1920" height="1080" poster="media/progravity-poster.jpg" aria-label="Progravity in 25 seconds, with music">
+        <source src="media/progravity.mp4" type="video/mp4">
+        <a href="media/progravity.mp4">Watch the 25-second video</a>
+      </video>
+      <figcaption>25 seconds, every screen the app itself. Music made by Progravity.</figcaption>
+    </figure>
   </div>
 </div>
 
@@ -272,16 +275,15 @@ footer p{margin:0 0 8px;max-width:90ch}
   </div>
 </div>
 
-<section aria-labelledby="video-h" id="video">
-  <h2 id="video-h">Watch it work.</h2>
-  <p class="intro">One real task from request to passing tests, then the rest, in 25 seconds. Every screen is the app itself.</p>
-  <figure class="film">
-    <video controls preload="none" playsinline width="1920" height="1080" poster="media/progravity-poster.jpg" aria-describedby="film-cap">
-      <source src="media/progravity.mp4" type="video/mp4">
-      <a href="media/progravity.mp4">Watch the 25-second video</a>
-    </video>
-    <figcaption id="film-cap">Progravity in 25 seconds, with music made by Progravity itself.</figcaption>
-  </figure>
+<section aria-labelledby="whole-h">
+  <h2 id="whole-h">Everything in one window.</h2>
+  <p class="intro">Your projects and chats on the left, the conversation in the middle, and on the right the plan and every file the chat changed.</p>
+  <div class="stage">
+    <picture class="window">
+      <source media="(prefers-color-scheme: light)" srcset="img/app-light.webp">
+      <img src="img/app-dark.webp" width="1200" height="675" loading="lazy" alt="The Progravity window after a finished task: the projects and chats on the left; in the middle, Gemini's answer that the export command now takes --json, the command it ran, and Changed 2 files with Undo file edits; on the right, the plan with all four steps done and the files changed in this chat.">
+    </picture>
+  </div>
 </section>
 
 <section aria-labelledby="jio">

@@ -41,6 +41,18 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "Progravity in 20 seconds",
+  "description": "Progravity turns the Gemini website into a coding agent on Windows: you ask in plain words, Gemini edits files and runs tests, you approve each step, and web answers show their sources.",
+  "thumbnailUrl": "https://maliktafheem.github.io/progravity/media/progravity-poster.jpg",
+  "contentUrl": "https://maliktafheem.github.io/progravity/media/progravity.mp4",
+  "uploadDate": "2026-12-20",
+  "duration": "PT20S"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
     { "@type": "Question", "name": "Is Progravity free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Progravity is free and open source under the MIT licence. It uses your Google account and the normal usage limits of your Gemini plan. There is nothing else to pay." } },
@@ -191,7 +203,10 @@ details[open] summary::after{transform:rotate(45deg)}
 details p{margin:0 0 16px;color:var(--dim);max-width:66ch}
 
 .end{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px}
-.end h2{margin:0}
+.end h2{margin:0;max-width:none}
+.film{flex:1 1 100%;margin:0 0 clamp(20px,3vw,36px)}
+.film video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;border:1px solid var(--line);box-shadow:var(--lift);background:#14151d}
+.film figcaption{font-size:14px;color:var(--dim);margin-top:10px}
 footer{padding:28px 0 44px;border-top:1px solid var(--line);font-size:14px;color:var(--dim)}
 footer p{margin:0 0 8px;max-width:90ch}
 
@@ -346,6 +361,13 @@ footer p{margin:0 0 8px;max-width:90ch}
 </section>
 
 <section class="end" aria-label="Download">
+  <figure class="film">
+    <video controls preload="none" playsinline width="1920" height="1080" poster="media/progravity-poster.jpg" aria-describedby="film-cap">
+      <source src="media/progravity.mp4" type="video/mp4">
+      <a href="media/progravity.mp4">Watch the 20-second video</a>
+    </video>
+    <figcaption id="film-cap">Progravity in 20 seconds, with music: you ask, Gemini works, you approve each step, and web answers show their sources.</figcaption>
+  </figure>
   <h2>Put Gemini to work on your code.</h2>
   <a class="dl" href="https://github.com/maliktafheem/progravity/releases/latest"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.1 10.4 4v7.1H3zm0 13.8 7.4 1.1v-7H3zm8.3 1.2L21 21.5V12.9h-9.7zm0-16.2v7.2H21V2.5z"/></svg>Download for Windows</a>
 </section>

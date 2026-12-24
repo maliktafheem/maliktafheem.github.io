@@ -16,8 +16,8 @@
 <meta property="og:image:height" content="640">
 <meta property="og:image:alt" content="Progravity: Stop copy-pasting code from Gemini. A free, open-source coding agent for Windows that works with Jio and student plans, beside the app window after a finished task.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0b0c0f" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#f2f3f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151413" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f3f2f0" media="(prefers-color-scheme: light)">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <script type="application/ld+json">
 {
@@ -43,10 +43,10 @@
   "@context": "https://schema.org",
   "@type": "VideoObject",
   "name": "Progravity in 25 seconds",
-  "description": "Progravity turns the Gemini website into a coding agent on Windows: you ask in plain words, Gemini edits files and runs the tests, it asks before running a command, and the video tours the five modes, Undo, web answers with sources and the commands for images, video, music and research.",
+  "description": "Progravity turns the Gemini website into a coding agent on Windows: you ask in plain words, Gemini edits files and runs the tests, it asks before running a command, and the video tours the five modes, what each reply changed with Undo, web answers with sources and the commands for images, video, music and research.",
   "thumbnailUrl": "https://maliktafheem.github.io/progravity/media/progravity-poster.jpg",
   "contentUrl": "https://maliktafheem.github.io/progravity/media/progravity.mp4",
-  "uploadDate": "2026-12-20",
+  "uploadDate": "2026-12-24",
   "duration": "PT25S"
 }
 </script>
@@ -58,15 +58,15 @@
     { "@type": "Question", "name": "Is Progravity free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Progravity is free and open source under the MIT licence. It uses your Google account and the normal usage limits of your Gemini plan. There is nothing else to pay." } },
     { "@type": "Question", "name": "I got a Google AI plan through Jio or a student offer. Do I get its best models?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Progravity uses the Gemini website, which gives your plan the same models as the Gemini app. Google Antigravity treats these plans as trials and locks some models, but the Gemini website does not." } },
     { "@type": "Question", "name": "How is it different from Antigravity, Gemini CLI, Claude Code or Codex?", "acceptedAnswer": { "@type": "Answer", "text": "They are all coding agents. Claude Code and Codex need a Claude or ChatGPT plan. Antigravity and Gemini CLI are Google's own tools and count your plan their own way. Progravity works through the Gemini website with the Google account you already have. It is a Windows desktop app and works with any editor." } },
-    { "@type": "Question", "name": "Can Gemini break my project?", "acceptedAnswer": { "@type": "Answer", "text": "In Ask first mode, the default, it cannot change anything until you allow it. You can undo the file changes of any reply with one click." } }
+    { "@type": "Question", "name": "Can Gemini break my project?", "acceptedAnswer": { "@type": "Answer", "text": "In Ask first mode, the default, it asks before each edit and each command. You can undo a reply's file edits, but not what a command did." } }
   ]
 }
 </script>
 <style>
-/* The app's own palette: obsidian in dark, alabaster in light, amber only for the mark and the download. */
+/* The app's own palette: warm graphite in dark, paper in light, amber only for the mark and the download. */
 :root{
-  --ground:#f2f3f6; --surface:#ffffff; --raised:#e9ebf0; --ink:#1a1b26; --dim:#555a6b; --line:rgba(26,27,38,.11);
-  --link:#a8480c; --ring:0 0 0 1px rgba(26,27,38,.10); --drop:0 40px 80px -36px rgba(26,27,38,.38);
+  --ground:#f3f2f0; --surface:#ffffff; --raised:#e9e7e4; --ink:#24211e; --dim:#625d57; --line:rgba(27,24,21,.12);
+  --link:#a8480c; --ring:0 0 0 1px rgba(27,24,21,.10); --drop:0 40px 80px -36px rgba(27,24,21,.36);
   --glow:rgba(255,138,61,.16);
   --sans:"Segoe UI Variable Text","Segoe UI Variable","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
   --display:"Segoe UI Variable Display","Segoe UI Variable","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
@@ -75,7 +75,7 @@
 }
 @media (prefers-color-scheme:dark){
   :root{
-    --ground:#0b0c0f; --surface:#121317; --raised:#181a20; --ink:#f0f1f5; --dim:#a3a7b5; --line:rgba(240,241,245,.09);
+    --ground:#151413; --surface:#1b1a19; --raised:#272624; --ink:#e6e3de; --dim:#aba7a0; --line:rgba(255,255,255,.09);
     --link:#ffb547; --ring:0 0 0 1px rgba(255,255,255,.09); --drop:0 40px 90px -30px rgba(0,0,0,.9);
     --glow:rgba(255,138,61,.13);
     color-scheme:dark;
@@ -139,7 +139,7 @@ section h2{font:650 clamp(28px,3.2vw,44px)/1.08 var(--display);letter-spacing:-.
 .plans .yes{font-weight:600}
 
 .film{position:relative;margin:0}
-.film video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0b0c0f}
+.film video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#100f0e}
 .film figcaption{font-size:14px;color:var(--dim);margin-top:14px}
 section .stage{margin-top:34px}
 
@@ -195,7 +195,7 @@ footer p{margin:0 0 8px;max-width:90ch}
   <a class="brand" href="./"><img src="img/icon.svg" alt="" width="28" height="28">Progravity</a>
   <nav aria-label="Main">
     <a class="hide" href="#how">How it works</a>
-        <a class="hide" href="#faq">Questions</a>
+    <a class="hide" href="#faq">Questions</a>
     <a href="https://github.com/maliktafheem/progravity">GitHub</a>
     <a class="dl small" href="https://github.com/maliktafheem/progravity/releases/latest">Download</a>
   </nav>
@@ -230,7 +230,7 @@ footer p{margin:0 0 8px;max-width:90ch}
     </div>
     <picture class="crop">
       <source media="(prefers-color-scheme: light)" srcset="img/approval-light.webp">
-      <img src="img/approval-dark.webp" width="748" height="244" loading="lazy" alt="Progravity asks: Allow Gemini to run a command? The command is npm test, with Deny and Allow buttons.">
+      <img src="img/approval-dark.webp" width="696" height="307" loading="lazy" alt="Progravity asks: Allow Gemini to run a command? Gemini says it runs all tests, with the new one for the flag. The command is npm test, with Allow and Deny buttons.">
     </picture>
   </div>
   <div class="shot">
@@ -240,17 +240,17 @@ footer p{margin:0 0 8px;max-width:90ch}
     </div>
     <picture class="crop">
       <source media="(prefers-color-scheme: light)" srcset="img/modes-light.webp">
-      <img src="img/modes-dark.webp" width="748" height="346" loading="lazy" alt="The mode menu over the message box: Plan, reads and plans, changes nothing; Ask first, asks before every change or command; Accept edits, edits files, asks before commands; Auto, asks only before risky commands; Full access, never asks.">
+      <img src="img/modes-dark.webp" width="696" height="363" loading="lazy" alt="The mode menu over the message box: Plan, reads and plans, changes nothing; Ask first, asks before every change or command; Accept edits, edits files, asks before commands; Auto, asks before risks and new programs; Full access, runs commands without asking.">
     </picture>
   </div>
   <div class="shot">
     <div>
-      <h2>One click undoes it all.</h2>
-      <p>Every reply lists the files it changed. Undo puts them back as they were before it. A file you changed since is kept as it is.</p>
+      <h2>See what changed. Undo it.</h2>
+      <p>Under a reply you see the files it changed, and whether a check ran after the last edit and how it ended. Undo puts the files back as they were. A file you changed since is kept as it is.</p>
     </div>
     <picture class="crop">
       <source media="(prefers-color-scheme: light)" srcset="img/undo-light.webp">
-      <img src="img/undo-dark.webp" width="735" height="330" loading="lazy" alt="Changed 2 files, and below it: Undo the file edits from this reply? These files go back to how they were before it, with an Undo edits button.">
+      <img src="img/undo-dark.webp" width="676" height="375" loading="lazy" alt="Changed 2 files, Checked: npm test passed, after the last edit. Below it: Undo the file edits from this reply? These files go back to how they were before it, with the buttons Undo edits and Keep the edits.">
     </picture>
   </div>
   <div class="shot">
@@ -260,7 +260,7 @@ footer p{margin:0 0 8px;max-width:90ch}
     </div>
     <picture class="crop">
       <source media="(prefers-color-scheme: light)" srcset="img/sources-light.webp">
-      <img src="img/sources-dark.webp" width="748" height="525" loading="lazy" alt="An answer about tax rounding: Searched the web 2 times, the answer with numbered citation marks, a formula, a table and Python code, and Sources: Wikipedia and the European Commission.">
+      <img src="img/sources-dark.webp" width="788" height="531" loading="lazy" alt="An answer about tax rounding: Searched the web 2 times, the answer with numbered citation marks, a formula, a table and Python code, and Sources: Wikipedia and the European Commission.">
     </picture>
   </div>
   <div class="shot">
@@ -270,18 +270,18 @@ footer p{margin:0 0 8px;max-width:90ch}
     </div>
     <picture class="crop">
       <source media="(prefers-color-scheme: light)" srcset="img/slash-light.webp">
-      <img src="img/slash-dark.webp" width="750" height="434" loading="lazy" alt="The command list above the message box: /goal, /imagine, /video, /music, /deepresearch, /explain, /release, /review and /test, each with what it does.">
+      <img src="img/slash-dark.webp" width="792" height="462" loading="lazy" alt="The command list at the message box: /goal, /imagine, /video, /music, /deepresearch, /explain, /release, /review and /test, each with what it does.">
     </picture>
   </div>
 </div>
 
 <section aria-labelledby="whole-h">
   <h2 id="whole-h">Everything in one window.</h2>
-  <p class="intro">Your projects and chats on the left, the conversation in the middle, and on the right the plan and every file the chat changed.</p>
+  <p class="intro">Your projects and chats on the left, the conversation in the middle. The panel on the right opens when it has something to show: the plan and every file the chat changed.</p>
   <div class="stage">
     <picture class="window">
       <source media="(prefers-color-scheme: light)" srcset="img/app-light.webp">
-      <img src="img/app-dark.webp" width="1200" height="675" loading="lazy" alt="The Progravity window after a finished task: the projects and chats on the left; in the middle, Gemini's answer that the export command now takes --json, the command it ran, and Changed 2 files with Undo file edits; on the right, the plan with all four steps done and the files changed in this chat.">
+      <img src="img/app-dark.webp" width="1200" height="675" loading="lazy" alt="The Progravity window after a finished task: the projects and chats on the left; in the middle, Gemini's answer that the export command now takes --json, an example command, and Changed 2 files, checked with npm test after the last edit; on the right, the plan with all four steps done and the files changed in this chat.">
     </picture>
   </div>
 </section>
@@ -304,11 +304,12 @@ footer p{margin:0 0 8px;max-width:90ch}
 <section aria-labelledby="more-h">
   <h2 id="more-h">Built for long, real work.</h2>
   <ul class="more">
-    <li><b>Helpers in parallel.</b> <span>Gemini splits a big task and up to three helpers work at the same time.</span></li>
-    <li><b>Goal mode.</b> <span>Set a goal and Gemini keeps working until it is met.</span></li>
+    <li><b>Helpers in parallel.</b> <span>For a big task Gemini proposes helpers, and up to three work at the same time.</span></li>
+    <li><b>Goal mode.</b> <span>Set a goal and Gemini works toward it for as many turns as you choose.</span></li>
     <li><b>Rewind.</b> <span>Go back to an earlier message and take back the chat, the files or both.</span></li>
     <li><b>Your project's rules.</b> <span>It reads AGENTS.md, skills, slash commands and memory files, and works with your MCP servers and hooks.</span></li>
     <li><b>Git, a terminal and schedules.</b> <span>Stage the parts you want, give a chat its own copy of the project, run tasks at set times.</span></li>
+    <li><b>GitHub pull requests.</b> <span>Open one, read its checks and comments, and let Gemini fix what failed. You review and push.</span></li>
     <li><b>Several Google accounts.</b> <span>Switch with one click, or let Progravity move on when one reaches its limit.</span></li>
     <li><b>Files in, files out.</b> <span>Attach pictures, PDFs, Word and Excel files, code, audio and video to a message.</span></li>
     <li><b>Light on your PC.</b> <span>About 190 MB of memory when idle, and no administrator rights to install.</span></li>
@@ -320,7 +321,7 @@ footer p{margin:0 0 8px;max-width:90ch}
   <ol class="start">
     <li><b>Install</b><span>No administrator rights needed.</span></li>
     <li><b>Sign in to Google</b><span>In the window that opens. Progravity connects Gemini by itself.</span></li>
-    <li><b>Add a project folder</b><span>Or ask without one, under Chats.</span></li>
+    <li><b>Add a project folder</b><span>Or ask without one.</span></li>
     <li><b>Ask</b><span>"Add a dark mode switch and test it."</span></li>
   </ol>
 </section>
@@ -342,7 +343,7 @@ footer p{margin:0 0 8px;max-width:90ch}
       <details><summary>How is it different from Antigravity, Gemini CLI, Claude Code or Codex?</summary><p>They are all coding agents. Claude Code and Codex need a Claude or ChatGPT plan. Antigravity and Gemini CLI are Google's own tools and count your plan their own way. Progravity works through the Gemini website with the Google account you already have, so you get the models and limits your plan shows there. It is a Windows desktop app and works with any editor you like.</p></details>
       <details><summary>Why does Windows warn me when I install it?</summary><p>Windows warns about new apps without a paid code signing certificate. Progravity's own updates are signed, and the app checks them before it installs them. Click <b>More info</b>, then <b>Run anyway</b>.</p></details>
       <details><summary>Does it use my Gemini limits?</summary><p>Yes, the same way chats on the Gemini website do. A meter in the app shows how much is used and when it resets.</p></details>
-      <details><summary>Can Gemini break my project?</summary><p>In Ask first, the default, it cannot change anything until you allow it, and one click undoes the file changes of any reply.</p></details>
+      <details><summary>Can Gemini break my project?</summary><p>In Ask first, the default, it asks before each edit and each command. You can undo a reply's file edits, but not what a command did.</p></details>
       <details><summary>What happens when Google changes the Gemini website?</summary><p>Parts of Progravity may stop working until an update fixes them. It checks for updates when it starts and once a day.</p></details>
     </div>
   </div>

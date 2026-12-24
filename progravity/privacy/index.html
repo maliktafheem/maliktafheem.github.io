@@ -6,19 +6,19 @@
 <title>Privacy policy · Progravity</title>
 <meta name="description" content="How Progravity, the free Gemini coding agent for Windows, handles your Google sign-in, your project files and commands, its network requests, and what it keeps and deletes.">
 <link rel="canonical" href="https://maliktafheem.github.io/progravity/privacy/">
-<meta name="theme-color" content="#0b0c0f" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#f2f3f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151413" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f3f2f0" media="(prefers-color-scheme: light)">
 <link rel="icon" href="../img/icon.svg" type="image/svg+xml">
 <style>
 :root{
-  --ground:#f2f3f6; --ink:#1a1b26; --dim:#555a6b; --line:rgba(26,27,38,.11); --link:#a8480c;
+  --ground:#f3f2f0; --ink:#24211e; --dim:#625d57; --line:rgba(27,24,21,.12); --link:#a8480c;
   --sans:"Segoe UI Variable Text","Segoe UI Variable","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
   --display:"Segoe UI Variable Display","Segoe UI Variable","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
   --mono:"Cascadia Code","Cascadia Mono",Consolas,ui-monospace,monospace;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
-  :root{--ground:#0b0c0f; --ink:#f0f1f5; --dim:#a3a7b5; --line:rgba(240,241,245,.09); --link:#ffb547; color-scheme:dark}
+  :root{--ground:#151413; --ink:#e6e3de; --dim:#aba7a0; --line:rgba(255,255,255,.09); --link:#ffb547; color-scheme:dark}
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -56,15 +56,15 @@ footer p{margin:0 0 8px}
 
 <main>
 <h1>Privacy policy</h1>
-<p class="date">Last updated 20 December 2026. Applies to Progravity 1.0.9 and later.</p>
+<p class="date">Last updated 24 December 2026. Applies to Progravity 1.2.0 and later.</p>
 
-<p>Progravity is a free, open-source desktop app for Windows made by Malik Tafheem Ul Islam. It turns the Gemini website into a coding agent that works in folders you choose. This page says what the app does with your data. The same points are in the app under <b>Settings › Privacy</b>, and you see them before your first chat.</p>
+<p>Progravity is a free, open-source desktop app for Windows made by Malik Tafheem Ul Islam. It turns the Gemini website into a coding agent that works in folders you choose. This page says what the app does with your data. The same points are in the app under <b>Settings › Storage and privacy</b>, and you see them before your first chat.</p>
 
 <ul class="short">
   <li><b>Progravity has no servers and no accounts of its own.</b> It collects nothing about you and sends no analytics or telemetry.</li>
   <li><b>Your Google sign-in stays inside the app's Gemini window</b> on your PC. It is never written to logs or sent anywhere else.</li>
   <li><b>What you ask, and what Gemini reads while it works, goes to Google</b> as part of your own Gemini chats.</li>
-  <li><b>Gemini works only in the folders you add</b>, and the app hides secrets such as <code>.env</code> files and SSH keys from it in every mode.</li>
+  <li><b>Gemini's file tools reach only the folders you add</b>, and they leave out secrets such as <code>.env</code> files and SSH keys in every mode. A command runs with your Windows rights and can reach further.</li>
   <li><b>Everything the app keeps is in one folder on your PC</b>, and uninstalling can remove it.</li>
 </ul>
 
@@ -87,17 +87,18 @@ footer p{margin:0 0 8px}
 <p>Gemini reaches your PC only through Progravity's own tools, and only for the chat that is running.</p>
 <ul>
   <li>Each chat belongs to one project folder that you choose. A chat without a project works in its own folder inside Progravity's data folder. Gemini cannot choose or widen the folder. Drive roots and your whole user folder are refused.</li>
-  <li>Progravity blocks Gemini from your Git folder, <code>.env</code> files, SSH and signing keys, cloud and package-manager logins and similar secret files, in every mode.</li>
-  <li>Gemini can read files, edit files and run commands in the project. Commands run with your normal Windows rights. That is why the default mode, <b>Ask first</b>, shows you each change and command and waits for you to allow it. You can pick a mode that asks less, or one that changes nothing.</li>
-  <li>You can undo the file changes of any reply.</li>
+  <li>Progravity's file tools keep Gemini out of your Git folder, <code>.env</code> files, SSH and signing keys, cloud and package-manager logins and similar secret files, in every mode.</li>
+  <li>Gemini can read files, edit files and run commands in the project. Commands run with your normal Windows rights. That is why the default mode, <b>Ask first</b>, shows you each change and command and waits for you to allow it. You can pick a mode that asks less, or one that edits no files and runs no commands. Rules you make can allow a command for good.</li>
+  <li>You can undo a reply's file edits while the chat keeps its copies of them. What a command did is not undone.</li>
 </ul>
 
 <h2>Network requests the app makes</h2>
 <ul>
   <li><b>Google (Gemini).</b> Your chats, as described above.</li>
-  <li><b>Cloudflare.</b> Gemini calls Progravity's tools through a link that runs through Cloudflare: either a temporary Cloudflare quick tunnel, or a small relay on your own free Cloudflare account. Cloudflare passes the traffic on, and Progravity's relay stores nothing. Only calls signed for your own link are accepted. If you set up the relay, the Cloudflare token you create is stored encrypted on your PC with Windows data protection and is used only to update that relay.</li>
+  <li><b>Cloudflare.</b> Gemini calls Progravity's tools through a link that runs through Cloudflare: either a temporary Cloudflare quick tunnel, or a small relay on your own free Cloudflare account. Cloudflare passes the traffic on, and Progravity's relay keeps no messages, files or history. Only calls that carry the key of your own link are accepted. If you set up the relay, the Cloudflare token you create is stored encrypted on your PC with Windows data protection and is used only to update that relay.</li>
   <li><b>Web pages.</b> When Gemini asks to read a web page, and your mode allows it, Progravity fetches the page from your PC, so that website sees your IP address. It reads only public addresses.</li>
-  <li><b>GitHub.</b> When the app starts and once a day, it asks GitHub whether a newer version exists, so GitHub sees your IP address. You can turn this off in <b>Settings › About</b>. Updates are checked against Progravity's signing key before they install.</li>
+  <li><b>GitHub.</b> When the app starts and once a day, and again after a failed try, it asks GitHub whether a newer version exists, so GitHub sees your IP address. You can turn this off in <b>Settings › About</b>. Updates are checked against Progravity's signing key before they install.</li>
+  <li><b>GitHub, for pull requests.</b> Only after you press <b>Show</b> under Pull request. Progravity then uses GitHub's own tool <code>gh</code>, with the account it is signed in with, to read the pull requests, checks and comments of the open project. It never sees that sign-in. The panel pushes or posts only when you press the button for it; a command you allow can do so too. When you ask for a fix, the logs of the failed checks or the conversation you chose go to Gemini; the logs also go while <b>Keep fixing failing checks</b> is on.</li>
   <li><b>Tools you add.</b> If you connect your own MCP servers or hooks, they run under their own makers' terms.</li>
 </ul>
 <p>Progravity sends nothing else. <b>Report a problem</b> shows a short report for you to read and copy yourself; it sends nothing by itself and leaves out paths, file names, chat text and account details.</p>
@@ -107,7 +108,7 @@ footer p{margin:0 0 8px}
 
 <h2>Deleting your data</h2>
 <ul>
-  <li>Deleting a chat in Progravity also deletes it in Gemini. Removing a project also deletes its Gemini notebook. Google may still keep a copy for a while, as with any chat you delete in Gemini.</li>
+  <li>Deleting a chat in Progravity also deletes it in Gemini. Removing a project also deletes its Gemini notebook. What belongs to another of your Google accounts is deleted there when you next use that account, and stays in Gemini if you remove the account first. Google may still keep a copy for a while, as with any chat you delete in Gemini. On your PC a deleted chat stays for 30 days, so you can restore it, or until you delete it for good under <b>Settings › Storage and privacy</b>. If you used version 1.0.12 or earlier, the old <code>chats.json</code> in the data folder still holds the chats of that time.</li>
   <li>You can delete the Cloudflare token under <b>Settings › Connection</b>, and the relay itself in your Cloudflare dashboard.</li>
   <li>To remove everything from your PC, uninstall Progravity from <b>Windows Settings › Apps</b> and tick <b>Delete the application data</b>. Your project folders are not touched.</li>
   <li>Removing Progravity's custom app from Gemini, and deleting your Gemini history, are done in Gemini's own settings.</li>
